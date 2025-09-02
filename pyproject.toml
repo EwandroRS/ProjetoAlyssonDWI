@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmproject"                 # nome do pacote (minúsculo)
+version = "0.0.1"
+requires-python = ">=3.11"
+dependencies = [
+  "python-dotenv",
+  "sqlalchemy",
+  "pydantic",
+  "fastapi",
+  "uvicorn",
+  "pytest"
+]
+
+[project.scripts]
+pmproject = "pmProject.main:run"   # cria o comando `pmproject`
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pmProject*"]           # pega o pacote `pmProject`
